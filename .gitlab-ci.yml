@@ -1,0 +1,35 @@
+stages:
+  - security
+  - pre-build
+  - build
+  - deploy
+
+before_script:
+  - source .${CI_COMMIT_REF_NAME}.env
+  - chmod +x mvnw
+
+cache:
+  paths:
+    - .m2/
+
+include:
+  - project: 'template/ci-templates'
+    ref: 'develop'
+    file: 'java.ssh.custom.maven.settings.gitlab-ci.yml'
+
+pre-build:
+  tags:
+    - mvn-jdk17-oficial-amazoncorretto
+
+deploy_hlg:
+  stage: deploy
+  variables:
+    COMPOSE: 'docker-compose-hlg.yml'
+
+variables:
+  MAVEN_OPTS: -Dmaven.repo.local=${CI_PROJECT_DIR}/.m2 -Dhttps.protocols=TLSv1.2
+  GIT_DEPTH: 0
+  DOCKER_TLS_CERTDIR: ''
+  DOCKER_REPO: $DOCKER_REPO
+  APP_NAME: $APP_NAME
+  APP_VERSION: 'latest'
