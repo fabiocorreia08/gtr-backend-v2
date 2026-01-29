@@ -12,7 +12,7 @@
 	
 	<groupId>br.gov.cmb</groupId>
 	<artifactId>gtr</artifactId>
-	<version>0.0.1</version>
+	<version>1.0.0</version>
 	<name>gtr</name>
 	<description>GTR - Gestão de Trabalho Remoto</description>
 	
