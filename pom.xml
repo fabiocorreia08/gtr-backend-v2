@@ -12,7 +12,7 @@
 	
 	<groupId>br.gov.cmb</groupId>
 	<artifactId>gtr</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.0.1</version>
 	<name>gtr</name>
 	<description>GTR - Gestão de Trabalho Remoto</description>
 	
@@ -52,6 +52,7 @@
 	</dependencies>
 
 	<build>
+		<finalName>gtr</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
