@@ -1,31 +1,37 @@
 ### Maven ###
 target/
 .m2/
-.mvn/wrapper/maven-wrapper.jar
-.mvn/wrapper/maven-wrapper.properties
+
+### Maven Wrapper ###
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
 mvnw
 mvnw.cmd
 
-### IntelliJ IDEA ###
+### IDEs ###
+# Eclipse/STS
+.project
+.classpath
+.settings/
+
+# IntelliJ
 .idea/
-*.iws
 *.iml
 *.ipr
+*.iws
 
-### VS Code ###
+# VSCode
 .vscode/
 
-### Spring Boot ###
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Logs ###
 *.log
 logs/
 
-### Mac / Linux ###
-*.DS_Store
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-/build/
+### Docker ###
+.env
+*.env
+!*.env.example
