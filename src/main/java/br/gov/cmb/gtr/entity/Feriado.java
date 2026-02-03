@@ -1,0 +1,29 @@
+package br.gov.cmb.gtr.entity;
+
+import java.time.LocalDate;
+
+import org.hibernate.annotations.Immutable;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+
+//@Entity
+@Table(name = "feriado")
+@Immutable
+@Getter @Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@ToString
+public class Feriado {
+	
+	@Column(name = "data")
+	private LocalDate data;
+	@Column(name = "descricao")
+	private String descricao;
+
+}

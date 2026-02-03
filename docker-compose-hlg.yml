@@ -46,5 +46,5 @@ networks:
 
 #configs:
 #  config:
-#    name: gtr_config${CONFIG_AGEP_VERSION}
+#    name: gtr_config${CONFIG_GTR_VERSION}
 #    external: true
