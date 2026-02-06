@@ -1,6 +1,6 @@
 package br.gov.cmb.gtr.service;
 
-import br.gov.cmb.gtr.dto.ContaADDTO;
+import br.gov.cmb.gtr.dto.ContaADDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ldap.core.DirContextOperations;
 import org.springframework.ldap.core.LdapTemplate;
@@ -32,12 +32,12 @@ public class ContaADService {
     private static final int OR_BATCH_SIZE = 50;
 
     /** BLOQUEAR (desabilitar) várias contas por lista de matrículas (physicalDeliveryOfficeName). */
-    public List<ContaADDTO> bloquearPorMatriculasOffice(List<String> matriculas) {
+    public List<ContaADDto> bloquearPorMatriculasOffice(List<String> matriculas) {
         return alterarEmLotePorMatriculasOffice(matriculas, true);
     }
 
     /** DESBLOQUEAR (habilitar) várias contas por lista de matrículas (physicalDeliveryOfficeName). */
-    public List<ContaADDTO> desbloquearPorMatriculasOffice(List<String> matriculas) {
+    public List<ContaADDto> desbloquearPorMatriculasOffice(List<String> matriculas) {
         return alterarEmLotePorMatriculasOffice(matriculas, false);
     }
 
@@ -45,12 +45,12 @@ public class ContaADService {
     // Núcleo do lote (com OR filter e toggle de bit)
     // ============================
 
-    private List<ContaADDTO> alterarEmLotePorMatriculasOffice(List<String> matriculas, boolean bloquear) {
+    private List<ContaADDto> alterarEmLotePorMatriculasOffice(List<String> matriculas, boolean bloquear) {
         // 1) Normaliza: trim, remove nulos/vazios, remove duplicados mantendo ordem
         LinkedHashSet<String> norm = normalizarMatriculas(matriculas);
         if (norm.isEmpty()) return List.of();
 
-        List<ContaADDTO> atualizadas = new ArrayList<>();
+        List<ContaADDto> atualizadas = new ArrayList<>();
         List<String> list = new ArrayList<>(norm);
 
         // 2) Processa em chunks para montar OR filter (evita filtros enormes)
@@ -137,12 +137,12 @@ public class ContaADService {
         return null;
     }
 
-    private static ContaADDTO mapToDto(DirContextOperations ctx) {
+    private static ContaADDto mapToDto(DirContextOperations ctx) {
         String fullName   = firstNonBlank(ctx.getStringAttribute("cn"), ctx.getStringAttribute("displayName"));
         String uacStr     = String.valueOf(parseIntSafe(ctx.getStringAttribute("userAccountControl")));
         String office     = ctx.getStringAttribute("physicalDeliveryOfficeName");
         String desc       = ctx.getStringAttribute("description");
         String sam        = ctx.getStringAttribute("sAMAccountName");
-        return new ContaADDTO(fullName, uacStr, office, desc, sam);
+        return new ContaADDto(fullName, uacStr, office, desc, sam);
     }
 }
