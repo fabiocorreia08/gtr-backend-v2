@@ -21,6 +21,13 @@ pre-build:
   tags:
     - mvn-jdk17-oficial-amazoncorretto
 
+build:
+  stage: build
+  tags:
+    - mvn-jdk17-oficial-amazoncorretto
+  script:
+    - mvn clean test -Dspring.profiles.active=h2
+
 deploy_hlg:
   stage: deploy
   variables:
