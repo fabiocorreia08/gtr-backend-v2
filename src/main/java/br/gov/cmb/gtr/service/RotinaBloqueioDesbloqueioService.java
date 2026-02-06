@@ -1,7 +1,7 @@
 package br.gov.cmb.gtr.service;
 
 import br.gov.cmb.gtr.entity.Empregado;
-import br.gov.cmb.gtr.dto.ContaADDTO;
+import br.gov.cmb.gtr.dto.ContaADDto;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -47,7 +47,7 @@ public class RotinaBloqueioDesbloqueioService {
 
 		aplicarLimiteDeSeguranca(matriculas);
 
-		List<ContaADDTO> atualizadas = processarChunks(matriculas, bloquear);
+		List<ContaADDto> atualizadas = processarChunks(matriculas, bloquear);
 
 		long duracao = System.currentTimeMillis() - inicio;
 
@@ -76,8 +76,8 @@ public class RotinaBloqueioDesbloqueioService {
 		}
 	}
 
-	private List<ContaADDTO> processarChunks(List<String> matriculas, boolean bloquear) {
-		List<ContaADDTO> atualizadas = new ArrayList<>();
+	private List<ContaADDto> processarChunks(List<String> matriculas, boolean bloquear) {
+		List<ContaADDto> atualizadas = new ArrayList<>();
 
 		int totalChunks = (int) Math.ceil((double) matriculas.size() / chunkSize);
 
@@ -86,7 +86,7 @@ public class RotinaBloqueioDesbloqueioService {
 			int numeroChunk = (i / chunkSize) + 1;
 
 			try {
-				List<ContaADDTO> resp = bloquear ? contaADService.bloquearPorMatriculasOffice(chunk)
+				List<ContaADDto> resp = bloquear ? contaADService.bloquearPorMatriculasOffice(chunk)
 						: contaADService.desbloquearPorMatriculasOffice(chunk);
 
 				atualizadas.addAll(resp);

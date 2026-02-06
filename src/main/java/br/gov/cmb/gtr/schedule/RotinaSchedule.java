@@ -25,6 +25,7 @@ public class RotinaSchedule {
     // 07:40, seg a sex, fuso de SP/RJ   
     //@Scheduled(fixedDelay = 100000)
     //@Scheduled(cron = "0 40 7 * * MON-FRI", zone = "America/Sao_Paulo")
+    @Scheduled(cron = "0 44 13 * * MON-FRI", zone = "America/Sao_Paulo")
     public void rotinaDesbloqueio() {
         if (!ehDiaUtil()) {
             log.info("[RotinaAD] Desbloqueio pulado: não é dia útil.");
@@ -36,7 +37,9 @@ public class RotinaSchedule {
     }
 
     // 16:50, seg a sex, fuso de SP/RJ
+    //@Scheduled(fixedDelay = 100000)
     //@Scheduled(cron = "0 50 16 * * MON-FRI", zone = "America/Sao_Paulo")
+    //@Scheduled(cron = "0 46 13 * * MON-FRI", zone = "America/Sao_Paulo")
     public void rotinaBloqueio() {
         if (!ehDiaUtil()) {
             log.info("[RotinaAD] Bloqueio pulado: não é dia útil.");
