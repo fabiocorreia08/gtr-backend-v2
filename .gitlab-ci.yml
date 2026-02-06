@@ -34,6 +34,7 @@ deploy_hlg:
     COMPOSE: 'docker-compose-hlg.yml'
 
 variables:
+  SPRING_PROFILES_ACTIVE: h2
   MAVEN_OPTS: -Dmaven.repo.local=${CI_PROJECT_DIR}/.m2 -Dhttps.protocols=TLSv1.2
   GIT_DEPTH: 0
   DOCKER_TLS_CERTDIR: ''
