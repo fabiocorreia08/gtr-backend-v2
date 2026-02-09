@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Recarregar Schedulers</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 380px;
+        }
+
+        h1 {
+            font-size: 20px;
+            color: #003366;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background-color: #0066cc;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: #004c99;
+        }
+
+        .success {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e6f4ea;
+            border-left: 4px solid #28a745;
+            color: #155724;
+            border-radius: 4px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Recarregar Schedulers</h1>
+    <p>Clique no botão abaixo para atualizar todas as rotinas agendadas do sistema.</p>
+
+    <button class="btn" onclick="reload()">Recarregar Agora</button>
+
+    <div id="msg" class="success"></div>
+</div>
+
+<script>
+function reload() {
+    fetch("/scheduler/reload", {
+        method: "POST",
+        headers: {
+            "Content-Type": "text/plain"
+        }
+    })
+    .then(r => r.text())
+    .then(texto => {
+        const msg = document.getElementById("msg");
+        msg.innerText = texto;
+        msg.style.display = "block";
+    })
+    .catch(() => {
+        alert("Erro ao recarregar os schedulers.");
+    });
+}
+</script>
+
+</body>
+</html>
