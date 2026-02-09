@@ -1,8 +1,8 @@
 package br.gov.cmb.gtr.controller;
 
-import br.gov.cmb.gtr.dto.ContaADDto;
+import br.gov.cmb.gtr.dto.ContaAdDto;
 import br.gov.cmb.gtr.request.MatriculasRequest;
-import br.gov.cmb.gtr.service.ContaADService;
+import br.gov.cmb.gtr.service.ContaAdService;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.ResponseEntity;
@@ -13,18 +13,18 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/contas")
 @RequiredArgsConstructor
-public class ContaADController {
+public class ContaAdController {
 
-    private final ContaADService service;
+    private final ContaAdService service;
    
     @PutMapping("/office/bloquear-lote")
-    public ResponseEntity<List<ContaADDto>> bloquearLote(@RequestBody MatriculasRequest req) {
+    public ResponseEntity<List<ContaAdDto>> bloquearLote(@RequestBody MatriculasRequest req) {
         var lista = service.bloquearPorMatriculasOffice(req.matriculas());
         return lista.isEmpty() ? ResponseEntity.notFound().build() : ResponseEntity.ok(lista);
     }
 
     @PutMapping("/office/desbloquear-lote")
-    public ResponseEntity<List<ContaADDto>> desbloquearLote(@RequestBody MatriculasRequest req) {
+    public ResponseEntity<List<ContaAdDto>> desbloquearLote(@RequestBody MatriculasRequest req) {
         var lista = service.desbloquearPorMatriculasOffice(req.matriculas());
         return lista.isEmpty() ? ResponseEntity.notFound().build() : ResponseEntity.ok(lista);
     }
