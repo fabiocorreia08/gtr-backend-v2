@@ -1,6 +1,6 @@
 package br.gov.cmb.gtr.service;
 
-import br.gov.cmb.gtr.dto.ContaADDto;
+import br.gov.cmb.gtr.dto.ContaAdDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ldap.core.DirContextOperations;
 import org.springframework.ldap.core.LdapTemplate;
@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
-public class ContaADService {
+public class ContaAdService {
 
     private final LdapTemplate ldapTemplate;
 
@@ -32,12 +32,12 @@ public class ContaADService {
     private static final int OR_BATCH_SIZE = 50;
 
     /** BLOQUEAR (desabilitar) várias contas por lista de matrículas (physicalDeliveryOfficeName). */
-    public List<ContaADDto> bloquearPorMatriculasOffice(List<String> matriculas) {
+    public List<ContaAdDto> bloquearPorMatriculasOffice(List<String> matriculas) {
         return alterarEmLotePorMatriculasOffice(matriculas, true);
     }
 
     /** DESBLOQUEAR (habilitar) várias contas por lista de matrículas (physicalDeliveryOfficeName). */
-    public List<ContaADDto> desbloquearPorMatriculasOffice(List<String> matriculas) {
+    public List<ContaAdDto> desbloquearPorMatriculasOffice(List<String> matriculas) {
         return alterarEmLotePorMatriculasOffice(matriculas, false);
     }
 
@@ -45,12 +45,12 @@ public class ContaADService {
     // Núcleo do lote (com OR filter e toggle de bit)
     // ============================
 
-    private List<ContaADDto> alterarEmLotePorMatriculasOffice(List<String> matriculas, boolean bloquear) {
+    private List<ContaAdDto> alterarEmLotePorMatriculasOffice(List<String> matriculas, boolean bloquear) {
         // 1) Normaliza: trim, remove nulos/vazios, remove duplicados mantendo ordem
         LinkedHashSet<String> norm = normalizarMatriculas(matriculas);
         if (norm.isEmpty()) return List.of();
 
-        List<ContaADDto> atualizadas = new ArrayList<>();
+        List<ContaAdDto> atualizadas = new ArrayList<>();
         List<String> list = new ArrayList<>(norm);
 
         // 2) Processa em chunks para montar OR filter (evita filtros enormes)
@@ -137,12 +137,12 @@ public class ContaADService {
         return null;
     }
 
-    private static ContaADDto mapToDto(DirContextOperations ctx) {
+    private static ContaAdDto mapToDto(DirContextOperations ctx) {
         String fullName   = firstNonBlank(ctx.getStringAttribute("cn"), ctx.getStringAttribute("displayName"));
         String uacStr     = String.valueOf(parseIntSafe(ctx.getStringAttribute("userAccountControl")));
         String office     = ctx.getStringAttribute("physicalDeliveryOfficeName");
         String desc       = ctx.getStringAttribute("description");
         String sam        = ctx.getStringAttribute("sAMAccountName");
-        return new ContaADDto(fullName, uacStr, office, desc, sam);
+        return new ContaAdDto(fullName, uacStr, office, desc, sam);
     }
 }

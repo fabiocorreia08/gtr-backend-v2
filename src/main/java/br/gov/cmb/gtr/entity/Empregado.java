@@ -27,6 +27,10 @@ public class Empregado {
     @Id
     @Column(name = "matricula")
     private String matricula;
+    
+    private String nome;
+    private String depto;
+    private String lotacao;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "situacao")
