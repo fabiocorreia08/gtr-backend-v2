@@ -8,9 +8,9 @@ services:
       publica:
         aliases:
           - gtr
-    configs:
-      - source: config
-        target: /app/application-docker.properties
+    #configs:
+    #  - source: config
+    #    target: /app/application-docker.properties
 
     environment:
       spring.profiles.active: docker
