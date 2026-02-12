@@ -10,10 +10,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
 @Configuration
-@Profile({"dev", "hlg"})
+@Profile({"dev", "hlg", "docker"})
 public class LdapDevConfig {
 
-    @Value("${gtr.ldap.ldif}") // ex.: "/dev-directory.ldif" (no resources)
+    @Value("${gtr.ldap.ldif}")
     private String ldif;
 
     @Bean(destroyMethod = "shutDown")
