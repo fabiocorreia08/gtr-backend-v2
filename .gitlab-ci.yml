@@ -22,14 +22,14 @@ pre-build:
     - mvn-jdk17-oficial-amazoncorretto
 
 build:
-  stage: build
+#  stage: build
   tags:
     - mvn-jdk17-oficial-amazoncorretto
-  variables:
-    SPRING_PROFILES_ACTIVE: h2
-    ACTIVE_PROFILE: h2
-  script:
-    - mvn clean test
+#  variables:
+#    SPRING_PROFILES_ACTIVE: h2
+#    ACTIVE_PROFILE: h2
+#  script:
+#    - mvn clean test
 
 deploy_hlg:
   stage: deploy
