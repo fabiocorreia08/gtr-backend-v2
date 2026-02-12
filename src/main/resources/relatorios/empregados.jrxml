@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.5.1  -->
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.0.2  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="empregado" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="30b94628-be50-42b8-89a6-a256a9d976f5">
 	<parameter name="titulo" class="java.lang.String"/>
 	<parameter name="dataGeracao" class="java.lang.String"/>
 	<field name="matricula" class="java.lang.String"/>
 	<field name="nome" class="java.lang.String"/>
-	<field name="depto" class="java.lang.String"/>
+	<field name="sigla" class="java.lang.String"/>
 	<field name="lotacao" class="java.lang.String"/>
 	<title>
 		<band height="81">
@@ -73,7 +73,7 @@
 				<textElement verticalAlignment="Middle">
 					<font size="12" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Depto]]></text>
+				<text><![CDATA[Sigla]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="420" y="0" width="135" height="25" uuid="d42ce311-0ff7-4d81-8647-400ed652df3f"/>
@@ -96,7 +96,7 @@
 			</textField>
 			<textField>
 				<reportElement x="300" y="0" width="120" height="20" uuid="4f55eddd-13af-41c6-9b55-08008f9867ba"/>
-				<textFieldExpression><![CDATA[$F{depto}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{sigla}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="420" y="0" width="135" height="20" uuid="001efc21-e366-47c4-ab74-1634256379ff"/>

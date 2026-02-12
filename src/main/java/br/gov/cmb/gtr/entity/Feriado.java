@@ -15,7 +15,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Table(name = "feriado")
+@Table(name = "vw_feriado")
 @Immutable
 @Getter @Setter
 @NoArgsConstructor

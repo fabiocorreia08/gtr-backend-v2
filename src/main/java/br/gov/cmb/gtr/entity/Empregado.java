@@ -16,7 +16,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Table(name = "empregado")
+@Table(name = "vw_empregado")
 @Immutable
 @Getter @Setter
 @NoArgsConstructor
@@ -29,7 +29,7 @@ public class Empregado {
     private String matricula;
     
     private String nome;
-    private String depto;
+    private String sigla;
     private String lotacao;
 
     @Enumerated(EnumType.STRING)
