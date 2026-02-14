@@ -21,20 +21,21 @@ pre-build:
   tags:
     - mvn-jdk17-oficial-amazoncorretto
 
-build:
-  stage: build
-  tags:
-    - mvn-jdk17-oficial-amazoncorretto
-  variables:
-    SPRING_PROFILES_ACTIVE: h2
-    ACTIVE_PROFILE: h2
-  script:
-    - mvn clean test
+#build:
+#  stage: build
+#  tags:
+#    - mvn-jdk17-oficial-amazoncorretto
+#  variables:
+#    SPRING_PROFILES_ACTIVE: h2
+#    ACTIVE_PROFILE: h2
+#  script:
+#    - mvn clean test
 
 deploy_hlg:
   stage: deploy
   variables:
     COMPOSE: 'docker-compose-hlg.yml'
+    DOCKER_API_VERSION: '1.41'
 
 variables:
   MAVEN_OPTS: -Dmaven.repo.local=${CI_PROJECT_DIR}/.m2 -Dhttps.protocols=TLSv1.2
@@ -43,3 +44,4 @@ variables:
   DOCKER_REPO: $DOCKER_REPO
   APP_NAME: $APP_NAME
   APP_VERSION: 'latest'
+

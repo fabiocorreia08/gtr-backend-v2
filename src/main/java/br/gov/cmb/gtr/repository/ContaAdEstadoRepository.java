@@ -2,15 +2,16 @@ package br.gov.cmb.gtr.repository;
 
 import br.gov.cmb.gtr.entity.ContaAdEstado;
 import br.gov.cmb.gtr.enums.StatusContaAd;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.*;
-import org.springframework.data.repository.query.Param;
-
 import java.time.OffsetDateTime;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface ContaAdEstadoRepository extends JpaRepository<ContaAdEstado, Long> {
 
@@ -34,7 +35,7 @@ public interface ContaAdEstadoRepository extends JpaRepository<ContaAdEstado, Lo
            select e
              from ContaAdEstado e
             where (:matricula is null or e.matricula like concat('%', :matricula, '%'))
-              and (:status is null or e.status = :status)
+              and (:status    is null or e.status = :status)
            """)
     Page<ContaAdEstado> search(
             @Param("matricula") String matricula,
@@ -45,7 +46,7 @@ public interface ContaAdEstadoRepository extends JpaRepository<ContaAdEstado, Lo
     /**
      * (Opcional) Atualização em lote do status.
      * Use apenas se tiver um caso específico de ajuste massivo; para o fluxo normal,
-     * prefira o upsert item-a-item no service (como você já faz).
+     * prefira o upsert item-a-item no service.
      *
      * ATENÇÃO:
      *  - Este método ignora o ciclo de vida do JPA (não dispara eventos em entidades gerenciadas).

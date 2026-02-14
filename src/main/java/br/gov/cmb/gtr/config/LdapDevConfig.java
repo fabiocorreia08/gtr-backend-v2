@@ -10,10 +10,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
 @Configuration
-@Profile("dev")
+@Profile({"dev", "hlg", "docker"})
 public class LdapDevConfig {
 
-    @Value("${gtr.ldap.ldif}") // ex.: "/dev-directory.ldif" (no resources)
+    @Value("${gtr.ldap.ldif}")
     private String ldif;
 
     @Bean(destroyMethod = "shutDown")
@@ -23,7 +23,7 @@ public class LdapDevConfig {
         InMemoryDirectoryServerConfig cfg = new InMemoryDirectoryServerConfig(baseDn);
         cfg.setSchema(null); // relaxa o schema para facilitar testes
 
-        // ✅ Overload simples, sem nulls
+        // Overload simples, sem nulls
         cfg.setListenerConfigs(
             InMemoryListenerConfig.createLDAPConfig("default", 1389)
         );
