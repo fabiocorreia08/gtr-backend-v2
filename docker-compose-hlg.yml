@@ -2,29 +2,23 @@ version: "3.9"
 services:
   api:
     image: "$DOCKER_REPO/$APP_NAME:$APP_VERSION"
-    build: .
     networks:
       traefik-public:
       hlg:
         aliases:
           - gtr
-#    configs:
-#      - source: config
-#        target: /app/application-docker.properties
-
     environment:
-      #spring.profiles.active: docker
-       spring.profiles.active: hlg
+      spring.profiles.active: hlg
     deploy:
       mode: replicated
       replicas: 1
       labels:
         traefik.docker.network: traefik-public
         traefik.enable: 'true'
-        traefik.http.routers.hlg-gtr.entryPoints: hlg
-        traefik.http.routers.hlg-gtr.rule: (Host(`homologacao.servicos.cmb.gov.br`)||Host(`192.168.205.71`)||Host(`192.168.205.72`)||Host(`192.168.205.73`)) && PathPrefix(`/gtr`)
-        traefik.http.routers.hlg-gtr.service: hlg-gtr-service
-        traefik.http.services.hlg-gtr-service.loadbalancer.server.port: '80'
+        traefik.http.routers.hlg-agep.entryPoints: hlg
+        traefik.http.routers.hlg-agep.rule: (Host(`homologacao.servicos.cmb.gov.br`)||Host(`192.168.205.71`)||Host(`192.168.205.72`)||Host(`192.168.205.73`)) && PathPrefix(`/gtr`)
+        traefik.http.routers.hlg-agep.service: hlg-agep-service
+        traefik.http.services.hlg-agep-service.loadbalancer.server.port: "80"
       restart_policy:
         condition: on-failure
         delay: 10s
@@ -43,8 +37,3 @@ networks:
     external: true
   hlg:
     external: true
-
-#configs:
-#  config:
-#    name: gtr_config${CONFIG_GTR_VERSION}
-#    external: true

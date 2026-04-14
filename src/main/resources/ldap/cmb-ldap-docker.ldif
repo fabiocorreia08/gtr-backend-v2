@@ -57,9 +57,9 @@ cn: Fabio Silva
 sn: Silva
 givenName: Fabio
 displayName: Fabio Correia da Silva
-sAMAccountName: fabio.silva
-userPrincipalName: fabio.silva@casadamoeda.gov.br
-mail: fabio.silva@casadamoeda.gov.br
+sAMAccountName: fdasilva
+userPrincipalName: fdasilva@casadamoeda.gov.br
+mail: fdasilva@casadamoeda.gov.br
 userPassword: Fab!o123
 # 512 = habilitada
 userAccountControl: 512

@@ -1,19 +1,24 @@
 package br.gov.cmb.gtr.controller;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
+import br.gov.cmb.gtr.config.ProjectVersionConfig;
+
 @Controller
 public class HomeController {
 
-    @Value("${app.version:dev}")
-    private String version;
+	private final ProjectVersionConfig versionConfig;
+
+    public HomeController(ProjectVersionConfig versionConfig) {
+        this.versionConfig = versionConfig;
+    }
 
     @GetMapping("/")
     public String index(Model model) {
-        model.addAttribute("version", version);
+        model.addAttribute("version", versionConfig.getProjeto());
         return "index";
     }
+
 }

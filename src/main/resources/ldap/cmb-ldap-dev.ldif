@@ -57,9 +57,9 @@ cn: Fabio Silva
 sn: Silva
 givenName: Fabio
 displayName: Fabio Correia da Silva
-sAMAccountName: fabio.silva
-userPrincipalName: fabio.silva@casadamoeda.gov.br
-mail: fabio.silva@casadamoeda.gov.br
+sAMAccountName: fdasilva
+userPrincipalName: fdasilva@casadamoeda.gov.br
+mail: fdasilva@casadamoeda.gov.br
 userPassword: Fab!o123
 # 512 = habilitada
 userAccountControl: 512
@@ -84,3 +84,9 @@ userPassword: Usr!234
 userAccountControl: 514
 # matrícula fictícia
 physicalDeliveryOfficeName: 000001
+
+#dn: cn=schema
+#objectClass: top
+#objectClass: ldapSubentry
+#objectClass: subschema
+#attributeTypes: ( 1.2.840.113556.1.4.179 NAME 'logonHours' SYNTAX 1.3.6.1.4.1.1466.115.121.1.40 )

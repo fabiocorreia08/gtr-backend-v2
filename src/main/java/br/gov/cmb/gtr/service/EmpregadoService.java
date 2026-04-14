@@ -1,7 +1,7 @@
 package br.gov.cmb.gtr.service;
 
-import br.gov.cmb.gtr.entity.Empregado;
 import br.gov.cmb.gtr.enums.SituacaoEmpregado;
+import br.gov.cmb.gtr.model.Empregado;
 import br.gov.cmb.gtr.repository.EmpregadoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;

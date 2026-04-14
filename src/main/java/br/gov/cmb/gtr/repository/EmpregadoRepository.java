@@ -8,8 +8,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import br.gov.cmb.gtr.entity.Empregado;
 import br.gov.cmb.gtr.enums.SituacaoEmpregado;
+import br.gov.cmb.gtr.model.Empregado;
 
 public interface EmpregadoRepository extends JpaRepository<Empregado, String> {
 

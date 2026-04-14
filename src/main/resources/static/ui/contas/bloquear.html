@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Bloquear Conta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg:#f4f6f9; --card:#fff; --txt:#003366;
+      --primary:#d90429; --primary-hover:#b30321; /* vermelho para bloquear */
+      --gray:#6b7280; --gray-hover:#4b5563;
+      --ok-bg:#e6f4ea; --ok-b:#28a745; --ok-t:#155724;
+      --err-bg:#fdecea; --err-b:#e02424; --err-t:#7f1d1d;
+      --info-bg:#e8f1fb; --info-b:#2563eb; --info-t:#1e3a8a;
+      --field-b:#cbd5e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg); margin: 0;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .card {
+      background: var(--card);
+      width: 100%; max-width: 480px;
+      padding: 28px 32px; border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      text-align: center;
+    }
+    h1 { margin: 0 0 10px; font-size: 20px; color: var(--txt); }
+    p  { margin: 0 0 18px; color:#555; font-size: 14px; }
+    .row { display: flex; gap: 12px; margin-top: 14px; }
+    input[type="text"] {
+      flex: 1; padding: 10px 12px; border: 1px solid var(--field-b);
+      border-radius: 6px; font-size: 14px;
+    }
+    .btn {
+      appearance: none; border: 0; cursor: pointer; border-radius: 8px;
+      font-weight: 600; font-size: 15px; padding: 12px 16px; flex: 1;
+      color: #fff; background: var(--primary);
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-alt { background: var(--gray); }
+    .btn-alt:hover { background: var(--gray-hover); }
+    .msg { margin-top: 16px; padding: 12px; border-left: 4px solid; border-radius: 6px; display:none; white-space: pre-wrap; text-align: left; font-size: 13px; }
+    .msg.info { background: var(--info-bg); border-color: var(--info-b); color: var(--info-t); display:block; }
+    .msg.ok   { background: var(--ok-bg);  border-color: var(--ok-b);  color: var(--ok-t); }
+    .msg.err  { background: var(--err-bg); border-color: var(--err-b); color: var(--err-t); }
+    .small { font-size: 12px; color:#666; margin-top: 8px; text-align: left; }
+    code { background:#f2f2f2; padding:2px 4px; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Bloquear Conta</h1>
+    <p>Informe o ID da conta e confirme para executar o bloqueio.</p>
+
+    <div class="row">
+      <input id="userId" type="text" placeholder="ID (ex.: 079855)">
+    </div>
+
+    <div class="row" style="margin-top: 18px;">
+      <button id="btnConfirmar" class="btn">Confirmar Bloqueio</button>
+      <button class="btn btn-alt" onclick="history.back()">Cancelar</button>
+    </div>
+
+    <div id="info" class="msg info">Aguardando sua confirmação.</div>
+    <div id="res" class="msg"></div>
+
+    <p class="small">
+      Esta página não altera nada via <code>GET</code>. A mudança só ocorre ao clicar em <b>Confirmar Bloqueio</b>,
+      quando é enviado um <code>PUT</code> para <code>[context-path]/api/contas/office/bloquear/{id}</code>.
+    </p>
+  </div>
+
+  <script>
+    (function(){
+      const idInput = document.getElementById('userId');
+      const info = document.getElementById('info');
+      const res  = document.getElementById('res');
+      const btn  = document.getElementById('btnConfirmar');
+
+      function contextPath() {
+        const segs = window.location.pathname.split('/').filter(Boolean);
+        // Ajuste 'gtr' se seu context-path for outro.
+        return segs.length > 0 && segs[0].toLowerCase() === 'gtr' ? '/gtr' : '';
+      }
+
+      async function executar() {
+        const id = (idInput.value || '').trim();
+        if (!id) {
+          res.className = 'msg err';
+          res.textContent = 'Informe o ID da conta.';
+          res.style.display = 'block';
+          return;
+        }
+
+        res.style.display = 'none'; res.textContent = '';
+        info.className = 'msg info';
+
+        const base = contextPath();
+        const apiUrl = `${base}/api/contas/office/bloquear/${encodeURIComponent(id)}`;
+        info.textContent = `Enviando PUT para: ${apiUrl}`;
+
+        try {
+          const resp = await fetch(apiUrl, { method: 'PUT' });
+
+          let payload = '';
+          const ct = resp.headers.get('Content-Type') || '';
+          if (ct.includes('application/json')) {
+            try { payload = JSON.stringify(await resp.json(), null, 2); } catch(_) {}
+          } else {
+            try { payload = await resp.text(); } catch(_) {}
+          }
+
+          info.style.display = 'none';
+          res.style.display = 'block';
+          res.className = 'msg ' + (resp.ok ? 'ok' : 'err');
+          res.textContent = payload || (resp.ok
+            ? `Bloqueio efetuado com sucesso (${resp.status} ${resp.statusText}).`
+            : `Falha ao bloquear (${resp.status} ${resp.statusText}).`);
+
+          // (Opcional) Redirecionar após sucesso:
+          // if (resp.ok) setTimeout(() => location.href = `${base}/ui/contas`, 1500);
+
+        } catch (e) {
+          info.style.display = 'none';
+          res.style.display = 'block';
+          res.className = 'msg err';
+          res.textContent = 'Falha de rede ao contatar o endpoint.';
+        }
+      }
+
+      btn.addEventListener('click', executar);
+      idInput.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') btn.click(); });
+    })();
+  </script>
+</body>
+</html>

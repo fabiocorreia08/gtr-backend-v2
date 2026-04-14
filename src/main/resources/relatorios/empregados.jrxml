@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.0.2  -->
+<!-- Created with Jaspersoft Studio version 6.21.5.final using JasperReports Library version 6.5.1  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="empregado" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="30b94628-be50-42b8-89a6-a256a9d976f5">
 	<parameter name="titulo" class="java.lang.String"/>
 	<parameter name="dataGeracao" class="java.lang.String"/>
@@ -86,19 +86,19 @@
 	</columnHeader>
 	<detail>
 		<band height="20">
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="80" height="20" uuid="62fa29e9-b959-42a9-898e-c1c5b8ecd15b"/>
 				<textFieldExpression><![CDATA[$F{matricula}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="80" y="0" width="220" height="20" uuid="7643c4bc-d327-4bdd-977f-72236c6a6080"/>
 				<textFieldExpression><![CDATA[$F{nome}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="300" y="0" width="120" height="20" uuid="4f55eddd-13af-41c6-9b55-08008f9867ba"/>
 				<textFieldExpression><![CDATA[$F{sigla}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="420" y="0" width="135" height="20" uuid="001efc21-e366-47c4-ab74-1634256379ff"/>
 				<textFieldExpression><![CDATA[$F{lotacao}]]></textFieldExpression>
 			</textField>

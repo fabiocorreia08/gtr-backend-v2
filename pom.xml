@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project
-    xmlns="http://maven.apache.org/POM/4.0.0"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="
-        http://maven.apache.org/POM/4.0.0
-        https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Spring Boot Parent -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -18,91 +16,42 @@
     <!-- Projeto -->
     <groupId>br.gov.cmb</groupId>
     <artifactId>gtr</artifactId>
-    <version>1.0.0</version>
+    <version>2.0.0</version>
     <name>gtr</name>
     <description>GTR - Gestão de Trabalho Remoto</description>
 
+    <!-- Archiva -->
+    <distributionManagement>
+        <repository>
+            <id>internal</id>
+            <url>https://repositorioprojetos.casadamoeda.gov.br/repository/internal/</url>
+        </repository>
+    </distributionManagement>
+
     <!-- Propriedades -->
     <properties>
-        <!-- Linguagem/JDK -->
         <java.version>17</java.version>
-
-        <!-- Encodings -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <maven.resources.encoding>UTF-8</maven.resources.encoding>
-
-        <!-- (Opcional) versão da imagem Docker atrelada ao projeto -->
-        <docker.image.version>${project.version}</docker.image.version>
     </properties>
 
     <!-- Dependências -->
     <dependencies>
-        <!-- Spring Boot Web -->
+
+        <!-- Spring Boot Core -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- Spring Data JPA -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
-        <!-- Spring Data LDAP -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-ldap</artifactId>
-        </dependency>
-
-        <!-- (Testes) Servidor LDAP embarcado -->
-        <dependency>
-            <groupId>org.springframework.ldap</groupId>
-            <artifactId>spring-ldap-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-        <!-- (Opcional) Spring LDAP Core -->
-        <dependency>
-            <groupId>org.springframework.ldap</groupId>
-            <artifactId>spring-ldap-core</artifactId>
-        </dependency>
-
-        <!-- Driver SQL Server -->
-        <dependency>
-            <groupId>com.microsoft.sqlserver</groupId>
-            <artifactId>mssql-jdbc</artifactId>
-            <scope>runtime</scope>
-        </dependency>
-
-        <!-- Banco H2 (somente testes) -->
-        <dependency>
-            <groupId>com.h2database</groupId>
-            <artifactId>h2</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-        <!-- Devtools (execução local) -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-devtools</artifactId>
-            <scope>runtime</scope>
-            <optional>true</optional>
-        </dependency>
-
-        <!-- Lombok (IDE/compile-time) -->
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <optional>true</optional>
-        </dependency>
-
-        <!-- Testes -->
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
-            <scope>test</scope>
         </dependency>
 
         <!-- Thymeleaf -->
@@ -111,7 +60,51 @@
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
 
-        <!-- JasperReports (exclui OpenPDF transitivo) -->
+        <!-- Banco de Dados -->
+        <dependency>
+            <groupId>com.microsoft.sqlserver</groupId>
+            <artifactId>mssql-jdbc</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <dependency>
+		    <groupId>org.postgresql</groupId>
+		    <artifactId>postgresql</artifactId>
+		    <version>42.7.7</version>
+		</dependency>
+
+        <!-- Testes -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.ldap</groupId>
+            <artifactId>spring-ldap-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- LDAP extra -->
+        <dependency>
+            <groupId>org.springframework.ldap</groupId>
+            <artifactId>spring-ldap-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.unboundid</groupId>
+            <artifactId>unboundid-ldapsdk</artifactId>
+            <version>6.0.11</version>
+        </dependency>
+
+        <!-- JasperReports -->
         <dependency>
             <groupId>net.sf.jasperreports</groupId>
             <artifactId>jasperreports</artifactId>
@@ -124,28 +117,20 @@
             </exclusions>
         </dependency>
 
-        <!-- OpenPDF estável -->
+        <!-- OpenPDF -->
         <dependency>
             <groupId>com.github.librepdf</groupId>
             <artifactId>openpdf</artifactId>
             <version>1.3.39</version>
         </dependency>
 
-        <!-- UnboundID (LDAP in-memory, se você usa em runtime) -->
-        <dependency>
-            <groupId>com.unboundid</groupId>
-            <artifactId>unboundid-ldapsdk</artifactId>
-            <version>6.0.11</version>
-        </dependency>
-
-        <!-- Apache POI (Excel) -->
+        <!-- Apache POI -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi</artifactId>
             <version>5.2.5</version>
         </dependency>
 
-        <!-- Apache POI OOXML (full) -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>
@@ -163,165 +148,86 @@
             <artifactId>poi-ooxml-full</artifactId>
             <version>5.2.5</version>
         </dependency>
+
+        <!-- Lombok -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.30</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Devtools -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-configuration-processor</artifactId>
+            <optional>true</optional>
+        </dependency>
+
     </dependencies>
 
+    <!-- Build -->
     <build>
-        <finalName>gtr</finalName>
-
-        <!-- Resources sem filtragem -->
-        <resources>
-            <resource>
-                <directory>src/main/resources</directory>
-                <filtering>false</filtering>
-            </resource>
-        </resources>
-
         <plugins>
-            <!-- Compilação Java 17 (habilita text blocks etc.) -->
+
+            <!-- Compilação Java + Lombok -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.14.0</version>
                 <configuration>
                     <release>17</release>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>1.18.30</version>
+                        </path>
+                    </annotationProcessorPaths>
                 </configuration>
             </plugin>
 
-            <!-- Resources com encoding consistente -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-resources-plugin</artifactId>
-                <configuration>
-                    <encoding>${maven.resources.encoding}</encoding>
-                </configuration>
-            </plugin>
-
-            <!-- Spring Boot: fat-jar + buildInfo -->
+            <!-- Spring Boot -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-                <configuration>
-                    <buildInfo/>
-                </configuration>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>repackage</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
 
-            <!-- SPOTLESS (Formatação + limpeza + normalização UTF-8/LF) -->
+            <!-- ProjectVersion -->
             <plugin>
-                <groupId>com.diffplug.spotless</groupId>
-                <artifactId>spotless-maven-plugin</artifactId>
-                <version>2.43.0</version>
-
+                <groupId>ru.yaal.maven</groupId>
+                <artifactId>write-text-files-maven-plugin</artifactId>
+                <version>1.1</version>
                 <configuration>
-                    <!-- 1) Regras globais de saneamento -->
-                    <formats>
-                        <format>
-                            <includes>
-                                <include>**/*.java</include>
-                                <include>**/*.xml</include>
-                                <include>**/*.properties</include>
-                                <include>**/*.yml</include>
-                                <include>**/*.yaml</include>
-                                <include>**/*.md</include>
-                            </includes>
-                            <!-- Normaliza LF e UTF‑8 -->
-                            <lineEndings>UNIX</lineEndings>
-                            <encoding>UTF-8</encoding>
-                            <!-- Remove caracteres invisíveis (zero-width & BOM extra) -->
-                            <replaceRegex>
-                                <name>strip-zero-width</name>
-                                <searchRegex><![CDATA[[\u200B-\u200F\uFEFF]]]></searchRegex>
-                                <replacement></replacement>
-                            </replaceRegex>
-                        </format>
-                    </formats>
-
-                    <!-- 2) Java com google-java-format -->
-                    <java>
-                        <googleJavaFormat>
-                            <version>1.17.0</version>
-                            <!-- Use AOSP (linhas mais curtas) ou remova o <style> para o padrão do GJF -->
-                            <style>AOSP</style>
-                        </googleJavaFormat>
-
-                        <!-- Organização e limpeza de imports -->
-                        <removeUnusedImports/>
-                        <importOrder>
-                            <order>java,javax,org,com,br</order>
-                        </importOrder>
-
-                        <!-- Reforço de limpeza em .java -->
-                        <replaceRegex>
-                            <name>strip-zero-width-java</name>
-                            <searchRegex><![CDATA[[\u200B-\u200F\uFEFF]]]></searchRegex>
-                            <replacement></replacement>
-                        </replaceRegex>
-
-                        <lineEndings>UNIX</lineEndings>
-                        <encoding>UTF-8</encoding>
-                    </java>
-
-                    <!-- 3) XML (inclui pom.xml) -->
-                    <xml>
-                        <includes>
-                            <include>pom.xml</include>
-                            <include>**/*.xml</include>
-                        </includes>
-                        <lineEndings>UNIX</lineEndings>
-                        <encoding>UTF-8</encoding>
-                    </xml>
-
-                    <!-- (Opcional) Limitar a checagem ao que mudou desde origin/main -->
-                    <!-- <ratchetFrom>origin/main</ratchetFrom> -->
+                    <charset>UTF-8</charset>
+                    <files>
+                        <file>
+                            <path>${basedir}/src/main/resources/project-version.properties</path>
+                            <lines>
+                                <line>label.versao.projeto=v${project.version}</line>
+                            </lines>
+                        </file>
+                    </files>
                 </configuration>
-
-                <!-- Executar automaticamente no validate -->
                 <executions>
                     <execution>
-                        <id>spotless-apply</id>
-                        <phase>validate</phase>
+                        <id>write-text-files</id>
+                        <phase>prepare-package</phase>
                         <goals>
-                            <goal>apply</goal>
+                            <goal>write-text-files</goal>
                         </goals>
                     </execution>
                 </executions>
             </plugin>
+
         </plugins>
     </build>
-
-    <!-- (Opcional) Perfis Maven apenas para facilitar spring-boot:run
-    <profiles>
-        <profile>
-            <id>dev</id>
-            <properties>
-                <spring-boot.run.profiles>dev</spring-boot.run.profiles>
-            </properties>
-        </profile>
-        <profile>
-            <id>hlg</id>
-            <properties>
-                <spring-boot.run.profiles>hlg</spring-boot.run.profiles>
-            </properties>
-        </profile>
-        <profile>
-            <id>docker</id>
-            <properties>
-                <spring-boot.run.profiles>docker</spring-boot.run.profiles>
-            </properties>
-        </profile>
-        <profile>
-            <id>prod</id>
-            <properties>
-                <spring-boot.run.profiles>prod</spring-boot.run.profiles>
-            </properties>
-        </profile>
-    </profiles>
-    -->
 
 </project>

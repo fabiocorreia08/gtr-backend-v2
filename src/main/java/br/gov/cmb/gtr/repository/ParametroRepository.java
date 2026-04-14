@@ -1,15 +1,20 @@
 package br.gov.cmb.gtr.repository;
 
-import br.gov.cmb.gtr.entity.Parametro;
-import org.springframework.data.jpa.repository.JpaRepository;
-
 import java.util.Optional;
 
-public interface ParametroRepository extends JpaRepository<Parametro, String> {
+import org.springframework.data.jpa.repository.JpaRepository;
 
-    // O JpaRepository já traz findById(String chave), save, etc.
-    // Se quiser um helper de leitura por chave:
+import br.gov.cmb.gtr.model.Parametro;
+
+public interface ParametroRepository extends JpaRepository<Parametro, Long> {
+
+    Optional<Parametro> findByChave(String chave);
+
     default Optional<String> findValor(String chave) {
-        return findById(chave).map(Parametro::getValor);
+        return findByChave(chave).map(Parametro::getValor);
+    }
+
+    default Optional<String> findChave(String chave) {
+        return findByChave(chave).map(Parametro::getChave);
     }
 }
