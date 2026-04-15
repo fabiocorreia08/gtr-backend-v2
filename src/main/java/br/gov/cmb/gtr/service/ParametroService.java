@@ -17,26 +17,6 @@ public class ParametroService {
     public List<Parametro> buscarTodos() {
         return repository.findAll();
     }
-
-    public Parametro alterarParametro(String chave, Parametro parametroAtualizado) {
-
-        Parametro parametro = repository.findByChave(chave)
-                .orElseThrow(() -> new RuntimeException("Parâmetro não encontrado: " + chave));
-
-        parametro.setValor(parametroAtualizado.getValor());
-
-        return repository.save(parametro);
-    }
-
-    public boolean getBoolean(String chave, boolean defaultValue) {
-        return repository.findValor(chave)
-                .map(Boolean::parseBoolean)
-                .orElse(defaultValue);
-    }
-
-    public String getString(String chave, String defaultValue) {
-        return repository.findValor(chave)
-                .orElse(defaultValue);
-    }
+    
 }
 

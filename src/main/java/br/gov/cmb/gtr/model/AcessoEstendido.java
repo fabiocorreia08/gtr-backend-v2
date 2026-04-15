@@ -39,13 +39,6 @@ public class AcessoEstendido {
 	    private LocalTime inicio;
 
 	    @Column(name = "HR_FIM", nullable = false)
-	    private LocalTime fim;
-
-	    @Column(name = "FL_EXPIRADO", nullable = false)
-	    private boolean expirado = false;
-	    
-	    @Column(name = "ID_SOLICITACAO")
-	    private Long idSolicitacaoOrigem;
-	
+	    private LocalTime fim;	
 
 }

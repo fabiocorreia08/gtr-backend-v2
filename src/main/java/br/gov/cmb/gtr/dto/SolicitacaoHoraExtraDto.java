@@ -3,11 +3,14 @@ package br.gov.cmb.gtr.dto;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public record CriarSolicitacaoHoraExtraResponse(
+import br.gov.cmb.gtr.enums.StatusSolicitacaoHoraExtra;
+
+public record SolicitacaoHoraExtraDto(
         Long id,
         String matricula,
         LocalDate data,
         LocalTime inicio,
         LocalTime fim,
-        String status
+        StatusSolicitacaoHoraExtra status,
+        String justificativa
 ) {}

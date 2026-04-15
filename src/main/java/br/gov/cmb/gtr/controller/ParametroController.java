@@ -34,13 +34,5 @@ public class ParametroController {
                 .toList();
     }
 
-    @PutMapping("/{chave}")
-    public ResponseEntity<Parametro> alterarParametro(
-            @PathVariable String chave,
-            @RequestBody Parametro parametroAtualizado) {
-
-        Parametro atualizado = service.alterarParametro(chave, parametroAtualizado);
-
-        return ResponseEntity.ok(atualizado);
-    }
+    
 }

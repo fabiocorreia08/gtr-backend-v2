@@ -15,14 +15,13 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class EmpregadoController {
 
-    private final EmpregadoService empregadoService;
+	private final EmpregadoService empregadoService;
 
-    @GetMapping
-    public List<EmpregadoDto> buscarTodos() {
-        return empregadoService.buscarTodos()
-                .stream()
-                .map(e -> new EmpregadoDto(e.getMatricula(), e.getNome(), e.getSigla(), e.getSituacao()))
-                .toList();
-    }
-  
+	@GetMapping
+	public List<EmpregadoDto> buscarTodos() {
+		return empregadoService.buscarTodos().stream().map(
+				e -> new EmpregadoDto(e.getMatricula(), e.getNome(), e.getSigla(), e.getLotacao(), e.getSituacao()))
+				.toList();
+	}
+
 }
